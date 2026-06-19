@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Home ❤️</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- GSAP & Three.js CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+</head>
+<body>
+
+
+    <audio id="bg-music" loop>
+        <!-- Add your audio file in assets/audio -->
+        <source src="assets/audio/emotional-piano.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Canvas for global background effects (Starry Sky) -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- 1. Opening Scene (Video Background) -->
+    <section id="opening-scene" class="fullscreen">
+        <video id="intro-video" class="bg-video" src="assets/videos/Create_a_highly_realistic_cine.mp4" autoplay muted loop playsinline></video>
+        <div class="intro-text-container">
+            <h1 class="intro-text" id="text-1">Some journeys are measured in miles...</h1>
+            <h1 class="intro-text" id="text-2">Some are measured in memories...</h1>
+            <h1 class="intro-text" id="text-3">Finally... Welcome Home ❤️</h1>
+        </div>
+        <div class="scroll-indicator">Scroll down</div>
+    </section>
+
+    <!-- 2. Boarding Pass Scene -->
+    <section id="boarding-pass-scene" class="fullscreen flex-center">
+        <div class="boarding-pass glassmorphism" id="boarding-ticket">
+            <div class="pass-header">
+                <h2>Flight Ticket</h2>
+                <i class="plane-icon">✈️</i>
+            </div>
+            <div class="pass-body">
+                <div class="route">
+                    <div class="airport">UK</div>
+                    <div class="flight-line"></div>
+                    <div class="airport">IND</div>
+                </div>
+                <div class="details">
+                    <div><small>Passenger</small><br><strong>You</strong></div>
+                    <div><small>Flight</small><br><strong>WEL2026</strong></div>
+                    <div><small>Status</small><br><strong>Landing Home ❤️</strong></div>
+                </div>
+            </div>
+            <div class="pass-footer">
+                <div class="barcode">|||| ||||| || |||||| |</div>
+            </div>
+            <div class="shine"></div>
+        </div>
+    </section>
+
+    <!-- 3. Memory Tunnel Section -->
+    <section id="memory-tunnel" class="tunnel-container">
+        <div class="tunnel-wrap">
+            <div class="memory-card m1 glassmorphism">
+                <img src="assets/images/placeholder1.jpg" alt="Memory 1" onerror="this.src='https://via.placeholder.com/300x400/1a1a1a/ffffff?text=Memory+1'">
+                <p>"Remember this day?"</p>
+            </div>
+            <div class="memory-card m2 glassmorphism">
+                <img src="assets/images/placeholder2.jpg" alt="Memory 2" onerror="this.src='https://via.placeholder.com/300x400/1a1a1a/ffffff?text=Memory+2'">
+                <p>"My favorite partner in crime."</p>
+            </div>
+            <div class="memory-card m3 glassmorphism">
+                <img src="assets/images/placeholder3.jpg" alt="Memory 3" onerror="this.src='https://via.placeholder.com/300x400/1a1a1a/ffffff?text=Memory+3'">
+                <p>"No matter how far you went..."</p>
+            </div>
+            <div class="memory-card m4 glassmorphism">
+                <img src="assets/images/placeholder4.jpg" alt="Memory 4" onerror="this.src='https://via.placeholder.com/300x400/1a1a1a/ffffff?text=Memory+4'">
+                <p>"These memories stayed."</p>
+            </div>
+        </div>
+    </section>
+
+ 
+    <!-- 5. 10-Second 3D Countdown & Setup -->
+    <section id="countdown-3d-scene" class="fullscreen flex-center column">
+        <h2 class="glow-text">Get ready...</h2>
+        <div id="timer-container" class="mt-2">
+            <h1 id="timer-3d" class="massive-headline glow-text">10</h1>
+        </div>
+        <div id="video-reveal-container" class="hidden">
+            <div class="cinematic-3d-wrapper">
+                <h1 class="cinematic-3d-text layer-bot">WELCOME HOME</h1>
+                <h1 class="cinematic-3d-text layer-mid">WELCOME HOME</h1>
+                <h1 class="cinematic-3d-text layer-top">WELCOME HOME</h1>
+            </div>
+            <p id="cinematic-sub">The Journey is Complete.</p>
+        </div>
+    </section>
+
+    <!-- 6. Grand Indian Welcome Scene -->
+    <section id="grand-welcome" class="fullscreen flex-center column">
+        <div id="lottie-lanterns" class="lottie-bg"></div>
+        <h1 class="massive-headline glow-text">WELCOME HOME ❤️</h1>
+        <h3 class="subheading">The distance was long, but home was always waiting.</h3>
+    </section>
+
+    <!-- 8. Gift Box Surprise Section -->
+    <section id="gift-scene" class="fullscreen flex-center column">
+        <!-- Container for photos displayed during unboxing -->
+        <div id="gift-photo-container" class="gift-photo-container hidden">
+            <div class="polaroid-card">
+                <img id="gift-photo-img" src="assets/images/photo1.png" alt="Memory Photo">
+                <div id="gift-photo-caption" class="polaroid-caption">Every step of the journey...</div>
+            </div>
+        </div>
+        <div id="gift-box-3d-container" class="floating-animation">
+            <div class="cube" id="gift-cube">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+                <div class="orb"></div>
+            </div>
+            <p id="gift-hint" style="margin-top: 50px; text-align: center; color: var(--accent-glow); font-size: 1.2rem; filter: drop-shadow(0 0 10px #e2b714);">Click to Unbox</p>
+        </div>
+        <div id="gift-content" class="hidden flex-center column">
+            <!-- New UI Card from Image 1 -->
+            <div class="welcome-card" id="welcome-card">
+                <div class="emoji-float e1">❤️</div>
+                <div class="emoji-float e2">❤️</div>
+                <div class="emoji-float e3">❤️</div>
+                <div class="emoji-float e4">❤️</div>
+                
+                <div class="card-inner">
+                    <h3 class="card-sub">❤️ WELCOME</h3>
+                    <h1 class="card-main">HOME</h1>
+                </div>
+
+                <div class="card-icons">
+                    <div class="icon-element red-heart">❤️</div>
+                    <div class="icon-element yellow-star">⭐</div>
+                    <div class="icon-element blue-chat">💬</div>
+                </div>
+            </div>
+            
+            <div class="mt-2 text-center" style="z-index: 10;">
+                <h2 id="msg-1"></h2>
+                <h1 id="msg-2" class="glow-text mt-2"></h1>
+            </div>
+        </div>
+        <div id="confetti-container"></div>
+    </section>
+
+    <!-- 9. Final Celebration Scene -->
+    <section id="final-scene" class="fullscreen flex-center column">
+        <div class="final-text-sequence">
+            <h2 class="final-note">Distance changes locations. Not relationships.</h2>
+            <h2 class="final-note">We missed you.</h2>
+            <h1 class="final-note massive-headline glow-text">Welcome Home ❤️</h1>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
